@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Tarefas{% endblock %}
+
+{% block content %}
+<h1>📝 Lista de Tarefas</h1>
+
+{% if tarefas %}
+    <ul class="task-list">
+        {% for tarefa in tarefas %}
+            <li class="task-item {% if tarefa.completa %}completed{% endif %}">
+                <div class="task-text {% if tarefa.completa %}completed{% endif %}">
+                    {{ tarefa.texto }}
+                </div>
+                <div class="task-actions">
+                    {% if not tarefa.completa %}
+                        <a href="{{ url_for('completar', id=tarefa.id) }}" class="btn btn-success">
+                            ✓ Completar
+                        </a>
+                    {% else %}
+                        <span style="color: #28a745; font-weight: bold;">✓ Concluída</span>
+                    {% endif %}
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <div class="empty-state">
+        <p>🎉 Nenhuma tarefa pendente! Que tal adicionar uma nova?</p>
+    </div>
+{% endif %}
+
+<form action="{{ url_for('adicionar') }}" method="post" class="form-group">
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <input type="text" 
+               name="texto" 
+               placeholder="Digite uma nova tarefa..." 
+               required 
+               class="form-control">
+        <button type="submit" class="btn btn-primary">
+            ➕ Adicionar
+        </button>
+    </div>
+</form>
+{% endblock %}
